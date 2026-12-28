@@ -379,6 +379,13 @@ html[data-th=light] .hm-lab,html[data-th=light] .hm-meta span,html[data-th=light
 .cp-ex.dlg .av img{display:block;width:36px;height:36px}
 html:not([data-th=light]) .cp-ex.dlg .av img{filter:invert(1)}
 .cp-ex.dlg .av img[alt=B]{width:34px;height:34px;margin:1px}
+.cp-pron{display:flex;align-items:center;margin-top:8px;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:-.1px;min-height:24px}
+.cp-pron .spk{width:24px;height:24px;border-radius:50%;margin-left:10px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--ink)}
+html[data-th=light] .cp-pron .spk{background:rgba(0,0,0,.06)}
+.cp-pron span:empty{display:none}.cp-pron span:empty+.spk{margin-left:0}
+.cp-ko{margin-top:10px;font-size:18px;font-weight:400;line-height:1.4;color:var(--ink);opacity:.9;letter-spacing:-.1px}
+.cp-acts .sit{margin-left:0;font-size:13px;opacity:.65}
+.cp-acts .sit.on{background:none;color:var(--ink);border-color:var(--ink);opacity:1}
 </style>
 </head>
 <body>
@@ -709,19 +716,20 @@ const loadVoices = () => { _voices = (window.speechSynthesis ? speechSynthesis.g
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
 const MALE = ['Daniel', 'Aaron', 'Fred', 'Alex', 'Evan', 'Gordon', 'Arthur', 'Tom', 'Reed', 'Rishi', 'David', 'Mark', 'Guy', 'Google UK English Male'];
 const FEMALE = ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Moira', 'Nicky', 'Zoe', 'Serena', 'Kate', 'Fiona', 'Tessa', 'Zira', 'Jenny', 'Aria', 'Google US English', 'Google UK English Female'];
-const pickVoice = who => {
-  const list = who === 'A' ? MALE : FEMALE;
-  for (const n of list) { const v = _voices.find(x => x.name.includes(n)); if (v) return v; }
-  return null;
+const vq = v => (/premium/i.test(v.name) ? 40 : 0) + (/enhanced/i.test(v.name) ? 30 : 0) + (/siri/i.test(v.name) ? 25 : 0) + (v.lang === 'en-US' ? 5 : 0) + (v.localService ? 1 : 0);
+const best = (names) => {
+  const m = _voices.filter(v => names.some(n => v.name.includes(n)));
+  return m.sort((a, b) => vq(b) - vq(a))[0] || null;
 };
+const pickVoice = who => who ? best(who === 'A' ? MALE : FEMALE) : (best(FEMALE) || _voices.sort((a, b) => vq(b) - vq(a))[0] || null);
 function speak(t, who){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   if (!_voices.length) loadVoices();
-  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9;
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92;
+  { const v = pickVoice(who); if (v) { u.voice = v; u.lang = v.lang; } }
   if (who) {
-    const v = pickVoice(who); if (v) { u.voice = v; u.lang = v.lang; }
-    u.pitch = who === 'A' ? .8 : 1.25;            // 목소리를 못 고르는 기기에서도 높낮이로 구분
+    u.pitch = who === 'A' ? .85 : 1.15;            // 목소리를 못 고르는 기기에서도 높낮이로 구분
   }
   speechSynthesis.speak(u);
 }
@@ -741,8 +749,8 @@ function viewChunk(id){
   app.innerHTML = `<div class="cp">
       <div class="cp-bar"><a class="cp-back" href="#/" onclick="if(history.length>1){history.back();return false}" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a></div>
       
-      <h1>${esc(c.p)}</h1>${(window.PRON||{})[key.toLowerCase()] ? `<div class="cp-pron">${esc(PRON[key.toLowerCase()])}</div>` : ''}<div class="cp-ko">${esc(c.ko)}</div>
-      <div class="cp-acts"><button class="cv-btn" id="sp">듣기</button>${(window.DLG || {})[key.toLowerCase()] ? `<button class="cv-btn ${chunkDlg[id] ? 'on' : ''}" id="dg">대화 보기</button>` : ''}
+      <h1>${esc(c.p)}</h1><div class="cp-pron"><span>${esc((window.PRON || {})[key.toLowerCase()] || '')}</span><button class="spk" id="sp" aria-label="듣기"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9.5v5h3.2l4.8 4v-13l-4.8 4z" fill="currentColor"/><path d="M14.8 9.2a4 4 0 010 5.6M17.2 6.8a7.4 7.4 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div><div class="cp-ko">${esc(c.ko)}</div>
+      <div class="cp-acts">${(window.DLG || {})[key.toLowerCase()] ? `<button class="cv-btn ${chunkDlg[id] ? 'on' : ''}" id="dg">대화</button><button class="cv-btn ${chunkDlg[id] ? '' : 'on'}" id="ex">예문</button>` : ''}
         ${c.sx ? SITS.map(([k, n]) => `<button class="cv-btn sit ${cur() === k ? 'on' : ''}" data-s="${k}">${n}</button>`).join('') : ''}</div>
       <div class="cp-list" id="exs"></div>
       ${c.tip ? `<div class="cp-tip">${esc(c.tip)}</div>` : ''}
@@ -766,7 +774,7 @@ function viewChunk(id){
     draw();
   });
   $('#sp').onclick = () => speak(keyOf(c));
-  if ($('#dg')) $('#dg').onclick = () => { chunkDlg[id] = !chunkDlg[id]; $('#dg').classList.toggle('on', !!chunkDlg[id]); draw(); };
+  if ($('#dg')) { const setM = on => { chunkDlg[id] = on; $('#dg').classList.toggle('on', on); $('#ex').classList.toggle('on', !on); draw(); }; $('#dg').onclick = () => setM(true); $('#ex').onclick = () => setM(false); }
 }
 
 /* ---------- 퀴즈 ---------- */
