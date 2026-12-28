@@ -721,7 +721,8 @@ const best = (names) => {
   const m = _voices.filter(v => names.some(n => v.name.includes(n)));
   return m.sort((a, b) => vq(b) - vq(a))[0] || null;
 };
-const pickVoice = who => who ? best(who === 'A' ? MALE : FEMALE) : (best(FEMALE) || _voices.sort((a, b) => vq(b) - vq(a))[0] || null);
+const pickMaleOld = () => { for (const n of MALE) { const v = _voices.find(x => x.name.includes(n)); if (v) return v; } return null; };   // 남자는 이전 방식(이름 순서대로 첫 번째)
+const pickVoice = who => who === 'A' ? pickMaleOld() : who ? best(FEMALE) : (best(FEMALE) || _voices.sort((a, b) => vq(b) - vq(a))[0] || null);
 function speak(t, who){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
@@ -729,7 +730,7 @@ function speak(t, who){
   const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92;
   { const v = pickVoice(who); if (v) { u.voice = v; u.lang = v.lang; } }
   if (who) {
-    u.pitch = who === 'A' ? .85 : 1.15;            // 목소리를 못 고르는 기기에서도 높낮이로 구분
+    u.pitch = who === 'A' ? .8 : 1.15;            // 목소리를 못 고르는 기기에서도 높낮이로 구분
   }
   speechSynthesis.speak(u);
 }
