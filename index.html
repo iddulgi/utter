@@ -284,11 +284,11 @@ html[data-th=light] .seg button{border-color:rgba(0,0,0,.22)}
 .st{padding:0}.st .cp-bar{margin:0}
 
 .st h1{margin:44px 0 0;font-size:clamp(34px,10vw,44px);line-height:1.04;letter-spacing:-.05em;font-weight:700}
-.st-stats{margin-top:22px;font-size:14px;line-height:1.75;color:var(--mute)}
+.st-stats{margin-top:14px;font-size:14px;line-height:1.75;color:var(--mute)}
 .st-stats b{color:var(--ink);font-weight:700;margin-right:3px}
 #app.stpage{padding-left:0;padding-right:0}
 .st h1,.st-stats,.st-grid{padding-left:20px;padding-right:20px}
-.st-grid{display:grid;grid-template-columns:repeat(14,1fr);margin-top:30px}
+.st-grid{display:grid;grid-template-columns:repeat(14,1fr);margin-top:24px}
 .st-grid svg{width:100%;aspect-ratio:1;display:block}
 .st-grid .on{fill:var(--ink)}.st-grid .off{fill:rgba(255,255,255,.1)}.st-grid .pre{fill:rgba(255,255,255,.04)}
 html[data-th=light] .st-grid .off{fill:rgba(0,0,0,.09)}html[data-th=light] .st-grid .pre{fill:rgba(0,0,0,.035)}
@@ -577,7 +577,6 @@ function viewStreak(){
   const cells = []; for (let k = first; k <= last; k++) cells.push(`<svg viewBox="0 0 24 24"><path class="${S.days.has(S.key(k)) ? 'on' : 'off'}${k === S.t0 ? ' tdy' : ''}" d="${star}"/></svg>`);
   app.innerHTML = `<div class="st">
     <div class="cp-bar"><a class="cp-back" href="#/" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a></div>
-    <h1>Streak</h1>
     <div class="st-stats"><div><b>${S.cur}</b>일 연속 · 최고 ${S.best}일</div><div><b>${S.since}</b>일 경과</div><div><b>${S.done}</b>일 학습</div><div><b>${Math.round(S.done / S.since * 100)}%</b>시작한 뒤로 학습한 날</div></div>
     <div class="st-grid">${cells.join('')}</div></div>`;
 }
