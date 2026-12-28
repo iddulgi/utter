@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .hm-ko{margin:14px 0 0;font-size:15px;color:var(--mute)}
 .hm-rv{margin-top:16px;display:inline-block;font-size:13px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:1px}
 .hm-bands{display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
-.band{position:relative;flex:none;height:92px;margin-top:0;border-radius:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:stretch;color:#111;text-decoration:none;transition:transform .2s}
+.band{position:relative;flex:none;height:92px;margin-top:0;border-radius:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;color:#111;text-decoration:none;transition:transform .2s}
 
 .band:active{transform:translateY(2px)}
 .bx{border-radius:0}
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .band .l em{font-style:normal;font-size:12px;opacity:.5}
 .band .n{align-self:flex-end;font-size:76px;line-height:.82;letter-spacing:-.06em;font-weight:800;text-align:right}
 .band .n small{display:block;font-size:11px;letter-spacing:0;font-weight:500;opacity:.5;margin-top:10px}
-.b-daily{background:#6a93c6}.b-travel{background:#93a574}.b-biz{background:#dccb6e}.b-react{background:#14304f;color:#fff}
+.b-daily{background:#EA7D70}.b-travel{background:#D8EDF8}.b-biz{background:#ABCDDE}.b-react{background:#BCC07B}
 @keyframes snm{0%{opacity:0;transform:translateY(14px)}18%,100%{opacity:1;transform:none}}
 
 /* ---------- home ---------- */
@@ -142,8 +142,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 
 /* ---------- chunk page (editorial) ---------- */
-.cp{padding:calc(env(safe-area-inset-top) + 16px) 20px 0}
-.cp-bar{display:flex;align-items:center;justify-content:space-between;height:38px}
+.cp{padding:0 20px}
+.cp-bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -20px;padding:calc(env(safe-area-inset-top) + 16px) 20px 0;height:calc(env(safe-area-inset-top) + 54px);box-sizing:border-box}
 .cp-back{width:38px;height:38px;margin-left:-8px;display:grid;place-items:center;color:var(--ink)}
 .cp-mono{display:flex;justify-content:space-between;margin-top:36px;color:#7a7972;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
 .cp h1{margin:70px 0 0;font-size:clamp(38px,11.4vw,52px);line-height:1.04;letter-spacing:-.05em;font-weight:700;word-break:keep-all}
@@ -281,13 +281,13 @@ html[data-th=light] .seg button{border-color:rgba(0,0,0,.22)}
 /* ---------- streak ---------- */
 .hm-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .hm-links .hm-rv{margin-top:0}
-.st{padding:calc(env(safe-area-inset-top) + 16px) 0 0}
+.st{padding:0}.st .cp-bar{margin:0}
 
 .st h1{margin:44px 0 0;font-size:clamp(34px,10vw,44px);line-height:1.04;letter-spacing:-.05em;font-weight:700}
 .st-stats{margin-top:22px;font-size:14px;line-height:1.75;color:var(--mute)}
 .st-stats b{color:var(--ink);font-weight:700;margin-right:3px}
 #app.stpage{padding-left:0;padding-right:0}
-.st>a,.st h1,.st-stats,.st-grid{padding-left:20px;padding-right:20px}.st>a{display:grid;width:38px;margin-left:0}
+.st h1,.st-stats,.st-grid{padding-left:20px;padding-right:20px}
 .st-grid{display:grid;grid-template-columns:repeat(14,1fr);margin-top:30px}
 .st-grid svg{width:100%;aspect-ratio:1;display:block}
 .st-grid .on{fill:var(--ink)}.st-grid .off{fill:rgba(255,255,255,.1)}.st-grid .pre{fill:rgba(255,255,255,.04)}
@@ -295,14 +295,17 @@ html[data-th=light] .st-grid .off{fill:rgba(0,0,0,.09)}html[data-th=light] .st-g
 .st-grid .tdy{stroke:var(--ink);stroke-width:1.2}
 
 .ch-head{min-height:250px;padding:calc(env(safe-area-inset-top) + 18px) 20px 24px;display:flex;flex-direction:column;justify-content:space-between}
-.ch-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;opacity:.9}
-.ch-top a{display:grid;place-items:center;width:34px;height:34px;margin:-6px -8px 0 0}
+.ch-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,480px);box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 18px) 20px 10px;z-index:30}
+.ch-top.sc{background:var(--bg);color:var(--ink)}
+.ch-head{justify-content:flex-end!important}
+.ch-top a{display:grid;place-items:center;width:34px;height:34px;margin:-6px -8px -6px 0}
 .ch-head h1{margin:0;font-size:clamp(46px,14vw,64px);line-height:1;letter-spacing:-.05em;font-weight:700}
 .hist.flat{background:none;border-radius:0}
 .hist.flat .row{padding-left:0;padding-right:0}
 
 #app.leaving .hm-head,#app.leaving .band:not(.lv-me){opacity:0;transition:opacity .16s ease-out}
 #app.leaving .lv-me *{opacity:0;transition:opacity .12s}
+#app.leaving .lv-me{background:transparent!important}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .ch-head h1,.ch-top span{animation:up .32s cubic-bezier(.32,.72,0,1) both}
 .ch-head+.cv-body{animation:up .36s cubic-bezier(.32,.72,0,1) .04s both}
@@ -330,8 +333,8 @@ button,input{font-family:inherit;letter-spacing:inherit}
 .hm-ko{font-weight:400}
 .hm-meta b{font-size:34px;font-weight:400;letter-spacing:-.1px}
 .hm-meta em{font-weight:400;font-size:14px}
-.band .l b{font-size:18px;font-weight:400;letter-spacing:-.1px}
-.band .l small{font-size:14px;font-weight:400;opacity:.6}
+.band .l b{font-size:13px;font-weight:400;letter-spacing:-.1px;opacity:.65}
+.band .l small{font-size:22px;font-weight:400;opacity:1;margin:0 0 4px;letter-spacing:-.1px;line-height:1.1}
 .cp h1{font-size:clamp(34px,9.6vw,40px);font-weight:400;line-height:1.12;letter-spacing:-.1px}
 .cp-pron{font-size:18px;font-weight:400;letter-spacing:-.1px}
 .cp-ko{font-family:inherit;font-size:14px;font-weight:400;letter-spacing:-.1px;color:var(--mute);text-transform:none}
@@ -371,6 +374,15 @@ html[data-th=light] .cp-pron .spk{background:rgba(0,0,0,.06)}
 .cp-ko{margin-top:10px;font-size:18px;font-weight:400;line-height:1.4;color:var(--ink);opacity:.9;letter-spacing:-.1px}
 .cp-acts .sit{margin-left:0;font-size:13px;opacity:.65}
 .cp-acts .sit.on{background:none;color:var(--ink);border-color:var(--ink);opacity:1}
+.band .l{justify-content:center}
+.band .ar{flex:none}
+html[data-th=light] .band,html[data-th=light] .b-biz,html[data-th=light] .b-react{color:#111111}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+#app.slin{animation:slin .36s cubic-bezier(.32,.72,0,1) backwards}
+html{overflow-x:clip}
+.ch-top{justify-content:flex-start}
+.ch-top .cp-back{color:inherit;margin:-6px 0 -6px -8px;width:38px;height:38px}
+.ch-top.sc{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -518,7 +530,7 @@ function route(){
   $('#quiz').classList.add('hidden'); Q = null; R = null;
   if (page === 'settings') return viewSettings();
   if (page === 'streak') return viewStreak();
-  if (page === 'cat') return viewCat(arg);
+  if (page === 'cat') { viewCat(arg); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { app.classList.remove('slin'); void app.offsetWidth; app.classList.add('slin'); setTimeout(() => app.classList.remove('slin'), 380); } return; }
   if (page === 'chunk') return viewChunk(+arg);
   if (page === 'all') return viewAll();
   viewHome();
@@ -549,7 +561,7 @@ function viewStreak(){
   const star = 'M12 3Q12.7 11.3 21 12Q12.7 12.7 12 21Q11.3 12.7 3 12Q11.3 11.3 12 3Z';
   const cells = []; for (let k = first; k <= last; k++) cells.push(`<svg viewBox="0 0 24 24"><path class="${S.days.has(S.key(k)) ? 'on' : 'off'}${k === S.t0 ? ' tdy' : ''}" d="${star}"/></svg>`);
   app.innerHTML = `<div class="st">
-    <a class="cp-back" href="#/" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a>
+    <div class="cp-bar"><a class="cp-back" href="#/" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a></div>
     <h1>Streak</h1>
     <div class="st-stats"><div><b>${S.cur}</b>일 연속 · 최고 ${S.best}일</div><div><b>${S.since}</b>일 경과</div><div><b>${S.done}</b>일 학습</div><div><b>${Math.round(S.done / S.since * 100)}%</b>시작한 뒤로 학습한 날</div></div>
     <div class="st-grid">${cells.join('')}</div></div>`;
@@ -586,7 +598,8 @@ const fur = (d, id, f = 'fur') => `<path d="${d}" fill="url(#${id})" filter="url
 const shadow = `<ellipse cx="100" cy="183" rx="74" ry="7" fill="#000" opacity=".5" filter="url(#soft)"/>`;
 const oval = (x, y, rx = 6, ry = 10) => `<ellipse class="eye" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#111"/><ellipse cx="${x - rx * .3}" cy="${y - ry * .45}" rx="${rx * .28}" ry="${ry * .2}" fill="#fff" opacity=".55"/>`;
 
-const CATCOLOR = { daily:'#6a93c6', travel:'#93a574', biz:'#dccb6e', react:'#14304f' };
+const CATCOLOR = {daily:'#EA7D70',travel:'#D8EDF8',biz:'#ABCDDE',react:'#BCC07B'};
+const CATGRAD = CATCOLOR;
 const CHARMAP = { daily: 0, travel: 1, biz: 2, react: 3 };
 const BODY = {
   cloud: 'M20,150 C14,118 40,92 72,96 C84,80 118,78 132,98 C160,92 186,116 180,150 C178,172 158,180 100,180 C50,180 24,174 20,150Z',
@@ -624,7 +637,7 @@ function viewHome(){
     const all = CHUNKS.filter(x => x.cat === c[0]);
     const got = all.filter(x => log[x.id]).length;
     return `<a class="band b-${c[0]}" href="#/cat/${c[0]}">
-      <div class="l"><div><b>${c[1]}</b><small>${c[2]}</small></div></div></a>`;
+      <div class="l"><div><small>${c[2]}</small><b>${c[1]}</b></div></div><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`;
   }).join('');
   const lvItems = [[0, '전체']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.t]));
   const _d = new Date(TODAY + 'T00:00:00'), dd = _d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), wd = _d.toLocaleDateString('en-GB', { weekday: 'short' });
@@ -646,26 +659,17 @@ function viewHome(){
       </div>
     </div>
     <div class="hm-bands">${bands}</div>`;
-  document.querySelectorAll('.band').forEach(b => b.onclick = e => {
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    e.preventDefault();
-    const r = b.getBoundingClientRect(), ar = app.getBoundingClientRect(), o = document.createElement('div');
-    app.classList.add('leaving'); b.classList.add('lv-me');
-    o.className = 'bx';
-    o.style.cssText = `position:fixed;z-index:60;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${getComputedStyle(b).backgroundColor};transition:left .34s cubic-bezier(.32,.72,0,1),top .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),height .34s cubic-bezier(.32,.72,0,1)`;
-    document.body.appendChild(o);
-    requestAnimationFrame(() => requestAnimationFrame(() => { o.style.left = ar.left + 'px'; o.style.top = '0'; o.style.width = ar.width + 'px'; o.style.height = '250px'; }));
-    setTimeout(() => { location.hash = b.getAttribute('href'); app.classList.remove('leaving'); o.remove(); }, 340);
-  });
   $('#lvbtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
   document.querySelectorAll('#menu button').forEach(b => b.onclick = () => { level = +b.dataset.lv; store.set('level', level); location.reload(); });
   if ($('#rvbtn')) $('#rvbtn').onclick = () => { qMode = 'review'; store.set('qmode', 'review'); location.hash = '#/quiz'; };
   app.onclick = e => { if (!e.target.closest('#lvbtn,#menu')) $('#menu')?.classList.add('hidden'); };
 }
-function rowHtml(c){
-  const cat = catOf(c.cat);
+function rowHtml(c, st){
+  const cat = catOf(c.cat), col = 'var(--ink)';   // 폴더 색이 어두운 회색이라 점은 글자색으로
+  const dot = st === 'todo' ? `<i class="dot" style="background:none;box-shadow:inset 0 0 0 1.5px ${col};opacity:.55"></i>`
+    : `<i class="dot" style="background:${col}"></i>`;
   return `<a class="row" href="#/chunk/${c.id}" style="text-decoration:none;color:inherit">
-    <i class="dot" style="background:${CATCOLOR[cat[0]]}"></i>
+    ${dot}
     <div class="tx"><b>${esc(c.p)}</b><small>${esc(c.ko)}</small></div>
     <span class="dt">${LEVELS[c.lv].t}${log[c.id] ? ' · ' + dl(c.id) : ''}</span></a>`;
 }
@@ -684,11 +688,11 @@ function viewCat(id){
   const c = catOf(id), allC = CHUNKS.filter(x => x.cat === id);
   const all = allC.filter(x => !level || x.lv === level);
   const got = allC.filter(x => log[x.id]);
-  const rows = all.map(x => isViewable(x.id) ? rowHtml(x)
+  const rows = all.map(x => isViewable(x.id) ? rowHtml(x, log[x.id] ? 'done' : 'todo')
     : `<div class="row lock"><i class="dot" style="background:#5d6063"></i><div class="tx"><b>아직 안 배운 청크</b><small>${LEVELS[x.lv].t}</small></div><span class="dt">잠김</span></div>`).join('');
-  const bg = CATCOLOR[id], fg = id === 'react' ? '#fff' : '#111';
+  const bg = CATGRAD[id], fg = '#111';
   app.innerHTML = `<div class="ch-head" style="background:${bg};color:${fg}">
-      <div class="ch-top"><span>${c[2]}</span><a href="#/" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+      <div class="ch-top"><a class="cp-back" href="#/" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a></div>
       <h1>${c[1]}</h1></div>
     <div class="cv-body" style="padding-top:22px">
     <div class="hist flat">${rows || '<div class="empty">이 레벨의 청크가 없어요</div>'}</div></div>`;
@@ -889,6 +893,7 @@ route();
   if (q.get('auto') === 'review') startReview();
   if (q.get('auto') === 'reveal') { startReview(); R.show = true; renderR(); }
   if (q.get('auto') === 'menu') $('#lvbtn')?.click(); }
+window.addEventListener('scroll', () => { const t = document.querySelector('.ch-top'); if (t) t.classList.toggle('sc', scrollY > 170); }, { passive: true });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 </script>
