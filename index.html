@@ -704,10 +704,25 @@ function viewCat(id){
 }
 
 /* ---------- 청크 상세 ---------- */
-function speak(t){
+let _voices = [];
+const loadVoices = () => { _voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang)); };
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
+const MALE = ['Daniel', 'Aaron', 'Fred', 'Alex', 'Evan', 'Gordon', 'Arthur', 'Tom', 'Reed', 'Rishi', 'David', 'Mark', 'Guy', 'Google UK English Male'];
+const FEMALE = ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Moira', 'Nicky', 'Zoe', 'Serena', 'Kate', 'Fiona', 'Tessa', 'Zira', 'Jenny', 'Aria', 'Google US English', 'Google UK English Female'];
+const pickVoice = who => {
+  const list = who === 'A' ? MALE : FEMALE;
+  for (const n of list) { const v = _voices.find(x => x.name.includes(n)); if (v) return v; }
+  return null;
+};
+function speak(t, who){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
+  if (!_voices.length) loadVoices();
   const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9;
+  if (who) {
+    const v = pickVoice(who); if (v) { u.voice = v; u.lang = v.lang; }
+    u.pitch = who === 'A' ? .8 : 1.25;            // 목소리를 못 고르는 기기에서도 높낮이로 구분
+  }
   speechSynthesis.speak(u);
 }
 const SITS = [['daily', '일상'], ['travel', '여행'], ['biz', '비즈니스']];
@@ -737,7 +752,7 @@ function viewChunk(id){
     document.querySelectorAll('.sit').forEach(x => x.style.display = chunkDlg[id] && dl2 ? 'none' : '');
     if (chunkDlg[id] && dl2) {
       $('#exs').innerHTML = dl2.map((l, i) => `<button class="cp-ex dlg"><i class="av">${AV[l[0]] || l[0]}</i><div><div class="en">${hl(l[1])}</div><div class="kr">${esc(l[2])}</div></div></button>`).join('');
-      document.querySelectorAll('#exs .cp-ex').forEach((b, i) => b.onclick = () => speak(dl2[i][1]));
+      document.querySelectorAll('#exs .cp-ex').forEach((b, i) => b.onclick = () => speak(dl2[i][1], dl2[i][0]));
       return;
     }
     const ex = sitEx(cur());
