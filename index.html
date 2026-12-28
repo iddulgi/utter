@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#222222">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dialect">
+<meta name="apple-mobile-web-app-title" content="Utter">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Dialect</title>
+<title>Utter</title>
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('theme'))||'dark';var l=t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.dataset.th=l?'light':'dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#ffffff':'#222222'}catch(e){}})()</script>
 <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
@@ -607,7 +607,7 @@ function bindSettings(root){
   });
 }
 function viewSettings(){
-  app.innerHTML = `<div class="set"><div class="logo">Dialect</div><h1>설정</h1>${settingsBody()}</div>`;
+  app.innerHTML = `<div class="set"><div class="logo">Utter</div><h1>설정</h1>${settingsBody()}</div>`;
   bindSettings(app);
 }
 const HBG = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9h18M7 15h14"/></svg>';
@@ -615,7 +615,7 @@ function openMenu(){
   if ($('#mnu')) return;
   const items = [[0, '전체']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.t]));
   const m = document.createElement('div'); m.id = 'mnu';
-  m.innerHTML = `<div class="in"><div class="hm-top"><span class="logo">Dialect</span><button class="hbg" id="mclose" aria-label="닫기"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  m.innerHTML = `<div class="in"><div class="hm-top"><span class="logo">Utter</span><button class="hbg" id="mclose" aria-label="닫기"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="set-sec">Level</div>
     <div class="set-list">${items.map(([v, n]) => `<button class="set-row" data-lv="${v}"><span>${n}</span><span class="ck">${level === v ? '✓' : ''}</span></button>`).join('')}</div>
     ${settingsBody()}</div>`;
@@ -678,7 +678,7 @@ function viewHome(){
   const _d = new Date(TODAY + 'T00:00:00'), dd = _d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), wd = _d.toLocaleDateString('en-GB', { weekday: 'short' });
   app.innerHTML = `
     <div class="hm-head">
-      <div class="hm-top"><span class="logo">Dialect</span>
+      <div class="hm-top"><span class="logo">Utter</span>
         <button class="hbg" id="hbg" aria-label="메뉴">${HBG}</button>
       </div>
       <div class="hm-lab"><span>Today</span><span>${wd} ${dd}</span></div>
