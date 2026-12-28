@@ -314,7 +314,7 @@ html[data-th=light] .st-grid .off{fill:rgba(0,0,0,.09)}html[data-th=light] .st-g
 .hm-head .hm-today{margin-top:26px}
 .hm-head .hm-today h1{font-weight:600;font-size:clamp(36px,10.8vw,48px);letter-spacing:-.05em}
 .hm-sub{margin-top:6px;font-size:clamp(36px,10.8vw,48px);line-height:1.04;letter-spacing:-.05em;font-weight:600;color:#6f6e68;font-size:clamp(26px,7.8vw,34px);letter-spacing:-.04em}
-.hm-meta{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid rgba(255,255,255,.16)}
+.hm-meta{display:grid;grid-template-columns:1fr 1fr;margin-top:68px;border-top:1px solid rgba(255,255,255,.16)}
 html[data-th=light] .hm-meta{border-top-color:rgba(0,0,0,.14)}
 .hm-meta>*{display:block;text-align:left;padding:14px 0 0}
 .hm-meta>*+*{padding-left:18px;border-left:1px solid rgba(255,255,255,.16)}
@@ -329,7 +329,7 @@ button,input{font-family:inherit;letter-spacing:inherit}
 .logo{font-size:18px;font-weight:700;letter-spacing:-.5px}
 .hm-lab,.hm-meta span,.set-sec,.cp-ex i,.qn{font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .hm-head .hm-today h1{font-size:clamp(34px,9.6vw,40px);font-weight:400;line-height:1.12;letter-spacing:-.1px}
-.hm-sub{font-size:clamp(34px,9.6vw,40px);font-weight:400;line-height:1.12;letter-spacing:-.1px}
+.hm-sub{font-size:clamp(26px,7.4vw,31px);font-weight:400;line-height:1.15;letter-spacing:-.1px}
 .hm-ko{font-weight:400}
 .hm-meta b{font-size:34px;font-weight:400;letter-spacing:-.1px}
 .hm-meta em{font-weight:400;font-size:14px}
@@ -383,6 +383,27 @@ html{overflow-x:clip}
 .ch-top{justify-content:flex-start}
 .ch-top .cp-back{color:inherit;margin:-6px 0 -6px -8px;width:38px;height:38px}
 .ch-top.sc{color:var(--ink)}
+.dseg{margin-left:auto;display:flex;align-items:center;gap:14px}
+.dseg button{font-size:14px;font-weight:400;color:var(--mute);padding:6px 0;border-bottom:1.5px solid transparent;letter-spacing:-.1px}
+.dseg button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.cp-ex.dlg:has(.kr:empty){}
+.hbg{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--ink)}
+#mnu{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;animation:mfade .2s ease-out}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+#mnu .in{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px 60px}
+#mnu .hm-top{margin-bottom:26px}
+#mnu .set-sec{margin-top:28px}
+#mnu .ck{font-size:16px;color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo::before{content:'';width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5Q13 11 22.5 12Q13 13 12 22.5Q11 13 1.5 12Q11 11 12 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5Q13 11 22.5 12Q13 13 12 22.5Q11 13 1.5 12Q11 11 12 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.logo{font-size:22px}
+.logo::before{width:26px;height:26px}
+.b-quiz{background:#D9CCF0}
+.qback{margin:0 0 6px -8px}
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+.hm-bands{padding-bottom:0}
+.hm-bands .band:last-child{height:calc(92px + env(safe-area-inset-bottom));padding-bottom:calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+body[data-pg=quiz] #quiz{padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
 </style>
 </head>
 <body>
@@ -392,12 +413,6 @@ html{overflow-x:clip}
 <filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs></svg>
 <div id="app"></div>
-<nav id="tabs" class="glass">
-  <a class="tb" data-t="home" href="#/" aria-label="홈"><svg viewBox="0 0 24 24"><path d="M4 11.2L12 4l8 7.2V19a1 1 0 01-1 1h-4.2v-5.6H9.2V20H5a1 1 0 01-1-1z"/></svg></a>
-  <a class="tb" data-t="quiz" href="#/quiz" aria-label="퀴즈"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.7a2.5 2.5 0 114.2 1.8c-.9.8-1.8 1.2-1.8 2.5M12 16.8v.01"/></svg></a>
-  <a class="tb" data-t="settings" href="#/settings" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4L6 18M18 18l-1.6-1.6M7.6 7.6L6 6"/></svg></a>
-</nav>
-
 <div id="quiz" class="hidden"></div>
 
 <script src="pron.js"></script>
@@ -525,13 +540,13 @@ function route(){
   app.classList.toggle('stpage', page === 'streak');
   document.body.dataset.pg = page || 'home';
   const tabOf = page === 'quiz' ? 'quiz' : page === 'settings' ? 'settings' : 'home';
-  document.querySelectorAll('#tabs .tb').forEach(b => b.classList.toggle('on', b.dataset.t === tabOf));
   if (page === 'quiz') return qMode === 'review' ? startReview() : startQuiz();                      // 퀴즈 탭: 들어올 때마다 새로 섞인 문제
   $('#quiz').classList.add('hidden'); Q = null; R = null;
   if (page === 'settings') return viewSettings();
   if (page === 'streak') return viewStreak();
-  if (page === 'cat') { viewCat(arg); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { app.classList.remove('slin'); void app.offsetWidth; app.classList.add('slin'); setTimeout(() => app.classList.remove('slin'), 380); } return; }
-  if (page === 'chunk') return viewChunk(+arg);
+  const slide = () => { if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { app.classList.remove('slin'); void app.offsetWidth; app.classList.add('slin'); setTimeout(() => app.classList.remove('slin'), 380); } };
+  if (page === 'cat') { viewCat(arg); slide(); return; }
+  if (page === 'chunk') { viewChunk(+arg); slide(); return; }
   if (page === 'all') return viewAll();
   viewHome();
 }
@@ -574,21 +589,41 @@ const applyTheme = t => {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', l ? '#ffffff' : '#222222');
 };
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => applyTheme(store.get('theme', 'dark')));
-function viewSettings(){
+function settingsBody(){
   const th = store.get('theme', 'dark');
-  app.innerHTML = `<div class="set"><div class="logo">Dialect</div><h1>설정</h1>
-    <div class="set-sec">Appearance</div>
+  return `<div class="set-sec">Appearance</div>
     <div class="set-list"><div class="set-row"><span>앱 테마</span>
       <div class="seg" id="thm">${[['dark', '다크'], ['light', '라이트'], ['system', '시스템']].map(([k, n]) => `<button data-t="${k}" class="${th === k ? 'on' : ''}">${n}</button>`).join('')}</div></div></div>
     <div class="set-sec">Account</div>
     <div class="set-list">
       <button class="set-row" disabled style="opacity:.55"><span>로그인<small>기록을 여러 기기에서 이어서 쓰기</small></span><span class="tag">준비 중</span></button>
       <button class="set-row" disabled style="opacity:.55"><span>프리미엄<small>모든 청크 열기</small></span><span class="tag">준비 중</span></button>
-    </div></div>`;
-  document.querySelectorAll('#thm button').forEach(b => b.onclick = () => {
+    </div>`;
+}
+function bindSettings(root){
+  root.querySelectorAll('#thm button').forEach(b => b.onclick = () => {
     store.set('theme', b.dataset.t); applyTheme(b.dataset.t);
-    document.querySelectorAll('#thm button').forEach(x => x.classList.toggle('on', x === b));
+    root.querySelectorAll('#thm button').forEach(x => x.classList.toggle('on', x === b));
   });
+}
+function viewSettings(){
+  app.innerHTML = `<div class="set"><div class="logo">Dialect</div><h1>설정</h1>${settingsBody()}</div>`;
+  bindSettings(app);
+}
+const HBG = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9h18M7 15h14"/></svg>';
+function openMenu(){
+  if ($('#mnu')) return;
+  const items = [[0, '전체']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.t]));
+  const m = document.createElement('div'); m.id = 'mnu';
+  m.innerHTML = `<div class="in"><div class="hm-top"><span class="logo">Dialect</span><button class="hbg" id="mclose" aria-label="닫기"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="set-sec">Level</div>
+    <div class="set-list">${items.map(([v, n]) => `<button class="set-row" data-lv="${v}"><span>${n}</span><span class="ck">${level === v ? '✓' : ''}</span></button>`).join('')}</div>
+    ${settingsBody()}</div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  $('#mclose').onclick = close;
+  bindSettings(m);
+  m.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { level = +b.dataset.lv; store.set('level', level); location.reload(); });
 }
 
 /* ---------- 홈 ---------- */
@@ -638,18 +673,13 @@ function viewHome(){
     const got = all.filter(x => log[x.id]).length;
     return `<a class="band b-${c[0]}" href="#/cat/${c[0]}">
       <div class="l"><div><small>${c[2]}</small><b>${c[1]}</b></div></div><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`;
-  }).join('');
-  const lvItems = [[0, '전체']].concat(LEVELS.slice(1).map((L, i) => [i + 1, L.t]));
+  }).join('') + `<a class="band b-quiz" href="#/quiz">
+      <div class="l"><div><small>Quiz</small><b>퀴즈</b></div></div><svg class="ar" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`;
   const _d = new Date(TODAY + 'T00:00:00'), dd = _d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), wd = _d.toLocaleDateString('en-GB', { weekday: 'short' });
   app.innerHTML = `
     <div class="hm-head">
       <div class="hm-top"><span class="logo">Dialect</span>
-        <div class="top"><div class="right">
-          <button class="pill" id="lvbtn">${level ? LEVELS[level].t : '전체'}<svg viewBox="0 0 24 24" style="width:14px;height:14px;opacity:.45;flex:none"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="menu hidden" id="menu">
-            ${lvItems.map(([v, a]) => `<button data-lv="${v}"><span class="ck">${level === v ? '✓' : ''}</span><span class="lvt"><b>${a}</b></span></button>`).join('')}
-          </div>
-        </div></div>
+        <button class="hbg" id="hbg" aria-label="메뉴">${HBG}</button>
       </div>
       <div class="hm-lab"><span>Today</span><span>${wd} ${dd}</span></div>
       <a class="hm-today" href="#/chunk/${t.id}"><h1>${esc(t.p)}</h1><div class="hm-sub">${esc(t.ko)}</div></a>
@@ -659,10 +689,8 @@ function viewHome(){
       </div>
     </div>
     <div class="hm-bands">${bands}</div>`;
-  $('#lvbtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
-  document.querySelectorAll('#menu button').forEach(b => b.onclick = () => { level = +b.dataset.lv; store.set('level', level); location.reload(); });
+  $('#hbg').onclick = openMenu;
   if ($('#rvbtn')) $('#rvbtn').onclick = () => { qMode = 'review'; store.set('qmode', 'review'); location.hash = '#/quiz'; };
-  app.onclick = e => { if (!e.target.closest('#lvbtn,#menu')) $('#menu')?.classList.add('hidden'); };
 }
 function rowHtml(c, st){
   const cat = catOf(c.cat), col = 'var(--ink)';   // 폴더 색이 어두운 회색이라 점은 글자색으로
@@ -724,6 +752,7 @@ function speak(t, who){
 }
 const SITS = [['daily', '일상'], ['travel', '여행'], ['biz', '비즈니스']];
 const chunkSit = {}, chunkDlg = {};
+let dlgTr = store.get('dtr', 0);          // 대화 보기: 0 = 원문만, 1 = 번역도
 const AV = { A: '<img class="lt" src="av/a2.png" alt="A"><img class="dk" src="av/a2d.png" alt="A">', B: '<img class="lt" src="av/b2.png" alt="B"><img class="dk" src="av/b2d.png" alt="B">' };
 function viewChunk(id){
   const c = CHUNKS[id];
@@ -739,7 +768,7 @@ function viewChunk(id){
       <div class="cp-bar"><a class="cp-back" href="#/" onclick="if(history.length>1){history.back();return false}" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a></div>
       
       <h1>${esc(c.p)}</h1><div class="cp-pron"><span>${esc((window.PRON || {})[key.toLowerCase()] || '')}</span><button class="spk" id="sp" aria-label="듣기"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 9.5v5h3.2l4.8 4v-13l-4.8 4z" fill="currentColor"/><path d="M14.8 9.2a4 4 0 010 5.6M17.2 6.8a7.4 7.4 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div><div class="cp-ko">${esc(c.ko)}</div>
-      <div class="cp-acts">${(window.DLG || {})[key.toLowerCase()] ? `<button class="cv-btn ${chunkDlg[id] ? 'on' : ''}" id="dg">대화</button><button class="cv-btn ${chunkDlg[id] ? '' : 'on'}" id="ex">예문</button>` : ''}
+      <div class="cp-acts">${(window.DLG || {})[key.toLowerCase()] ? `<button class="cv-btn ${chunkDlg[id] ? 'on' : ''}" id="dg">대화</button><button class="cv-btn ${chunkDlg[id] ? '' : 'on'}" id="ex">예문</button><span class="dseg" id="dseg" style="${chunkDlg[id] ? '' : 'display:none'}"><button data-m="0" class="${dlgTr ? '' : 'on'}">원문</button><button data-m="1" class="${dlgTr ? 'on' : ''}">번역</button></span>` : ''}
         ${c.sx ? SITS.map(([k, n]) => `<button class="cv-btn sit ${cur() === k ? 'on' : ''}" data-s="${k}">${n}</button>`).join('') : ''}</div>
       <div class="cp-list" id="exs"></div>
       ${c.tip ? `<div class="cp-tip">${esc(c.tip)}</div>` : ''}
@@ -747,8 +776,9 @@ function viewChunk(id){
   const draw = () => {
     const dl2 = (window.DLG || {})[key.toLowerCase()];
     document.querySelectorAll('.sit').forEach(x => x.style.display = chunkDlg[id] && dl2 ? 'none' : '');
+    if ($('#dseg')) $('#dseg').style.display = chunkDlg[id] && dl2 ? '' : 'none';
     if (chunkDlg[id] && dl2) {
-      $('#exs').innerHTML = dl2.map((l, i) => `<button class="cp-ex dlg"><i class="av">${AV[l[0]] || l[0]}</i><div><div class="en">${hl(l[1])}</div><div class="kr">${esc(l[2])}</div></div></button>`).join('');
+      $('#exs').innerHTML = dl2.map((l, i) => `<button class="cp-ex dlg"><i class="av">${AV[l[0]] || l[0]}</i><div><div class="en">${hl(l[1])}</div>${dlgTr ? `<div class="kr">${esc(l[2])}</div>` : ''}</div></button>`).join('');
       document.querySelectorAll('#exs .cp-ex').forEach((b, i) => b.onclick = () => speak(dl2[i][1], dl2[i][0]));
       return;
     }
@@ -763,13 +793,14 @@ function viewChunk(id){
     draw();
   });
   $('#sp').onclick = () => speak(keyOf(c));
-  if ($('#dg')) { const setM = on => { chunkDlg[id] = on; $('#dg').classList.toggle('on', on); $('#ex').classList.toggle('on', !on); draw(); }; $('#dg').onclick = () => setM(true); $('#ex').onclick = () => setM(false); }
+  if ($('#dg')) { const setM = on => { chunkDlg[id] = on; $('#dg').classList.toggle('on', on); $('#ex').classList.toggle('on', !on); draw(); }; $('#dg').onclick = () => setM(true); $('#ex').onclick = () => setM(false);
+    document.querySelectorAll('#dseg button').forEach(b => b.onclick = () => { dlgTr = +b.dataset.m; store.set('dtr', dlgTr); document.querySelectorAll('#dseg button').forEach(x => x.classList.toggle('on', x === b)); draw(); }); }
 }
 
 /* ---------- 퀴즈 ---------- */
 let Q = null;
 let qMode = store.get('qmode', 'fill');
-const modeBar = () => `<div class="seg qmode"><button data-m="fill" class="${qMode === 'fill' ? 'on' : ''}">빈칸 채우기</button><button data-m="review" class="${qMode === 'review' ? 'on' : ''}">말하기 복습${dueIds().length ? ' · ' + dueIds().length : ''}</button></div>`;
+const modeBar = () => `<a class="cp-back qback" href="#/" onclick="closeQ();return false" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l-6.5 6.5 6.5 6.5"/></svg></a><div class="seg qmode"><button data-m="fill" class="${qMode === 'fill' ? 'on' : ''}">빈칸 채우기</button><button data-m="review" class="${qMode === 'review' ? 'on' : ''}">말하기 복습${dueIds().length ? ' · ' + dueIds().length : ''}</button></div>`;
 const bindMode = el => el.querySelectorAll('.qmode button').forEach(b => b.onclick = () => { qMode = b.dataset.m; store.set('qmode', qMode); R = null; Q = null; qMode === 'review' ? startReview() : startQuiz(); });
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -886,13 +917,12 @@ function renderR(){
   if ($('#nx2')) $('#nx2').onclick = () => { R.i++; R.show = false; R.hard = false; renderR(); };
 }
 
-document.querySelector('#tabs [data-t=quiz]').addEventListener('click', () => { if (location.hash === '#/quiz') qMode === 'review' ? startReview() : startQuiz(); });
 route();
 { const q = new URLSearchParams(location.search);       // 화면 확인용 바로가기
   if (q.get('autoq')) startQuiz();
   if (q.get('auto') === 'review') startReview();
   if (q.get('auto') === 'reveal') { startReview(); R.show = true; renderR(); }
-  if (q.get('auto') === 'menu') $('#lvbtn')?.click(); }
+  if (q.get('auto') === 'menu') $('#hbg')?.click(); }
 window.addEventListener('scroll', () => { const t = document.querySelector('.ch-top'); if (t) t.classList.toggle('sc', scrollY > 170); }, { passive: true });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
